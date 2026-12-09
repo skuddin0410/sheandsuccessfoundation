@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>{{ seoTitle or title }}</title>
+{% if description %}<meta name="description" content="{{ description }}"/>{% endif %}
+{% if navkey != "home" or ogTitle %}<meta property="og:title" content="{{ ogTitle or seoTitle or title }}"/>
+<meta name="twitter:title" content="{{ ogTitle or seoTitle or title }}"/>{% endif %}
+{% if description %}<meta property="og:description" content="{{ description }}"/>{% endif %}
+{% if shareImage %}<meta property="og:image" content="{{ site.url }}{{ shareImage }}"/><meta name="twitter:card" content="summary_large_image"/>{% endif %}
+<meta property="og:type" content="{{ 'article' if story else 'website' }}"/>
+<link rel="canonical" href="{{ site.url }}{{ page.url | replace('.html','') if page.url != '/' else '/' }}"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link href="/css/site.css" rel="stylesheet" type="text/css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Lora&display=swap" rel="stylesheet"/>
+<link href="/images/69e6fb9532a736d9825baf63-697abf11d2ab4d6bdf07a150-she-and-success-1.png" rel="icon" type="image/png" sizes="32x32"/>
+<link href="/images/69e6fbacb1646917219bff34-697abf11d2ab4d6bdf07a150-she-and-success.png" rel="apple-touch-icon"/>
+<script>document.documentElement.className+=" w-mod-js"+(("ontouchstart" in window)?" w-mod-touch":"");window.SITE_CONFIG={formEndpoint:"{{ site.formEndpoint }}"};</script>
+{% include "head-style.html" %}
+{% if extraCss %}<link href="/css/extra.css" rel="stylesheet" type="text/css"/>{% endif %}
+</head>
+<body><div class="page-wrapper">{% include "global-styles.html" %}{% include "nav.html" %}{{ content | safe }}{% include "footer.html" %}</div>
+<script src="/js/site.js" defer></script>
+{% if fillout %}<script src="https://server.fillout.com/embed/v1/" defer></script>{% endif %}
+</body>
+</html>
