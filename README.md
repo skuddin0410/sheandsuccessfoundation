@@ -1,3 +1,5 @@
+> **Moved.** The Foundation website now lives in the shared She & Success repo, as a Next.js app (`apps/foundation`) that reads its pages and stories from the one She & Success CMS: https://github.com/skuddin0410/sheandsuccess. This Eleventy version stays here for reference until the new site is live.
+
 # She & Success Foundation website
 
 Static website (Eleventy) rebuilt from sheandsuccessfoundation.ca with the same design. No Webflow or WordPress code is used.
